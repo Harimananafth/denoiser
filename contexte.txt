@@ -1,0 +1,53 @@
+Récapitulatif du projet : débruitage audio avec Scilab
+1. Objectif
+
+Émettre un son fortement bruité, le recevoir, puis supprimer le bruit de fond pour retrouver un son exploitable.
+
+2. Principe
+Le signal reçu est une somme : x(t) = s(t) + b(t).
+On ne peut pas séparer s et b directement : on estime le bruit, puis on l'atténue.
+On travaille dans le domaine fréquentiel, trame par trame (STFT), car signal et bruit s'y distinguent mieux.
+On modifie la magnitude du spectre et on conserve la phase d'origine.
+3. Architecture
+[Son propre] → [+ bruit fort] → [API / transport] → [Réception] → [Débruitage Scilab] → [Son nettoyé]
+
+Le transport (API) et le traitement du signal sont deux parties indépendantes.
+
+4. Étapes de réalisation
+Étape	Contenu	Outil
+1. Émission	Ajouter du bruit à un son propre, en gardant ~0,5 s de bruit seul au début	Scilab (rand, savewave)
+2. Transport	Envoi / réception du fichier .wav	API Flask ou Node + curl appelé depuis Scilab
+3. Estimation du bruit	Profil moyen du spectre sur le segment de bruit seul	FFT, moyenne
+4. Débruitage	Soustraction spectrale (ou filtre de Wiener) trame par trame	Scilab
+5. Reconstruction	FFT inverse + overlap-add	Scilab
+6. Évaluation	SNR avant/après, spectrogrammes, écoute	Scilab
+5. Paramètres clés
+Trame N = 1024 (≈ 20 à 60 ms selon la fréquence d'échantillonnage), recouvrement 50 %, fenêtre de Hann
+Sur-soustraction alpha = 2 à 4 (plus le bruit est fort, plus il est élevé)
+Plancher spectral beta ≈ 0,02 (limite le bruit musical)
+6. Limites connues
+Bruit musical résiduel
+Bruit non stationnaire : le profil devient faux
+Bruit très fort (SNR ≈ 0 dB ou moins) : une partie de la voix est aussi supprimée
+Scilab : pas de temps réel, pas d'enregistrement micro natif, traitement par fichier
+7. Améliorations possibles
+Filtre de Wiener (gain entre 0 et 1, plus doux)
+Estimation adaptative du bruit avec détection des silences
+Interface graphique avec curseurs (uicontrol)
+Comparaison avec un modèle d'apprentissage (RNNoise, DeepFilterNet) en Python
+8. Livrables possibles
+Script d'émission (ajout de bruit)
+Serveur API minimal
+Script Scilab de débruitage
+Courbes de SNR et spectrogrammes avant/après
+Rapport expliquant le principe, les paramètres choisis et les résultats
+9. Prochaine étape suggérée
+
+Écrire le script d'émission avec le segment de bruit seul au début, puis l'enchaîner avec le débruitage pour valider la chaîne complète en local, avant d'ajouter l'API.
+
+Voulez-vous que je rédige ce script d'émission complet, ou plutôt le plan du rapport ?
+Andrews a transféré un message
+aza aparitaka reny a
+fa en gros le izy hoe zany , zavatra hoe feo iray dia aatao distinction ny bruit de fond am feo principal dia zay
+
+Le uml anie tsy éliminatoire fa 8.5 izy iny, de ny anglais 13 de lasa 7,5 de tsy éliminatoire de aleo pr any... Forcena fotsiny le soutenance

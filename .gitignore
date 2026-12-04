@@ -1,0 +1,33 @@
+# Data directories (generated files)
+scilab/data/clean/*.wav
+scilab/data/noisy/*.wav
+scilab/data/denoised/*.wav
+scilab/results/snr_table.csv
+scilab/results/report.md
+scilab/results/spectrograms/
+
+# API uploads
+api/uploads/
+api/downloaded_*.wav
+api/test_*.wav
+api/venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Scilab
+*.log
+TMPDIR/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
