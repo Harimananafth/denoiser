@@ -1,4 +1,4 @@
-# Audio Denoising with Scilab — Complete Pipeline
+# Audio Denoising with Scilab
 
 > **Spectral Subtraction with STFT/Overlap-Add** — End-to-end audio denoising: clean signal → add noise at multiple SNRs → transport via Flask API → denoise in Scilab → evaluate (SNR, spectrograms, report).
 
