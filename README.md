@@ -26,9 +26,9 @@ Votre fichier propre (même nom + _denoised_adaptatif.wav)
 
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│   Vos fichiers   │     │   Python     │     │   Scilab     │     │   ffmpeg     │
-│   audio          │────▶│   (CLI)      │────▶│   (Traitement)│────▶│   (Conversion)│
-│   (MP3,WAV,etc)  │     │   ./denoise  │     │   STFT/SS    │     │   MP3→WAV    │
+│ Vos fichiers │     │   Python     │     │  Scilab      │     │   ffmpeg     │
+│ audio        │────▶│   (CLI)      │────▶│  (Traitement)│────▶│   Conversion)│
+│ (MP3,WAV,etc)│     │   ./denoise  │     │  STFT/SS     │     │   MP3→WAV    │
 └──────────────┘     └──────────────┘     └──────────────┘     └──────────────┘
         │                    │                    │                    │
         ▼                    ▼                    ▼                    ▼
