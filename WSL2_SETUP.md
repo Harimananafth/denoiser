@@ -21,8 +21,8 @@ wsl --install -d Ubuntu-24.04
 sudo apt update && sudo apt install -y scilab ffmpeg python3 python3-venv git
 
 # Cloner le projet
-git clone https://github.com/TON_USER/calNum.git
-cd calNum
+git clone https://github.com/TON_USER/denoiser.git
+cd denoiser
 
 # Lancer le pipeline complet
 ./denoise pipeline
@@ -70,7 +70,7 @@ wsl --shutdown
 
 1. Installer **WSL Extension** dans VS Code
 2. `Ctrl+Shift+P` → `WSL: Connect to Ubuntu`
-3. Ouvrir dossier : `/home/tonuser/calNum`
+3. Ouvrir dossier : `/home/tonuser/denoiser`
 4. Terminal intégré = WSL natif ✅
 
 ---

@@ -310,13 +310,13 @@ results/
 ### 11.1 Pipeline complet (batch)
 ```bash
 # Terminal 1: API Flask (optionnel)
-cd /home/snowman/Dev/calNum/api
+cd /home/snowman/Dev/denoiser/api
 python3 -m venv venv
 ./venv/bin/pip install -r requirements.txt
 ./venv/bin/python app.py
 
 # Terminal 2: Pipeline Scilab
-cd /home/snowman/Dev/calNum/scilab
+cd /home/snowman/Dev/denoiser/scilab
 scilab -nw -f run_pipeline.sce
 
 # Résultats
@@ -327,12 +327,12 @@ cat results/report.md
 ### 11.2 Utilisation avec fichiers personnels
 ```bash
 # Option A: Fichiers PROPRES → pipeline complet (génère bruit + débruite + évalue)
-cp vos_fichiers/*.{wav,mp3,flac,ogg,m4a} /home/snowman/Dev/calNum/scilab/data/clean/
-cd /home/snowman/Dev/calNum/scilab
+cp vos_fichiers/*.{wav,mp3,flac,ogg,m4a} /home/snowman/Dev/denoiser/scilab/data/clean/
+cd /home/snowman/Dev/denoiser/scilab
 scilab -nw -f run_pipeline.sce
 
 # Option B: Fichiers DÉJÀ BRUITÉS → débruitage direct
-cp vos_fichiers_bruites/*.{wav,mp3,flac,ogg,m4a} /home/snowman/Dev/calNum/scilab/data/noisy/
+cp vos_fichiers_bruites/*.{wav,mp3,flac,ogg,m4a} /home/snowman/Dev/denoiser/scilab/data/noisy/
 scilab -nw -f denoise.sce        # α=3 fixe
 scilab -nw -f denoise_adaptive.sce  # α adaptatif (recommandé parole)
 ```

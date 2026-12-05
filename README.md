@@ -51,7 +51,7 @@ Votre fichier propre (même nom + _denoised_adaptatif.wav)
 ## 📁 Structure du projet
 
 ```
-calNum/
+denoiser/
 ├── scilab/
 │   ├── lib_audio.sci          # I/O audio, bruit, SNR, fenêtrage, framing, conversion ffmpeg
 │   ├── lib_stft.sci           # STFT/ISTFT OLA, spectral subtraction (fixe/adaptative/Wiener)
@@ -135,8 +135,8 @@ calNum/
 sudo apt update && sudo apt install -y scilab ffmpeg python3 python3-venv git
 
 # 2. Cloner & lancer
-git clone <votre-repo> calNum
-cd calNum
+git clone <votre-repo> denoiser
+cd denoiser
 ./denoise pipeline          # Test complet (génère + bruit + débruit + évalue)
 # OU pour VOTRE fichier :
 ./denoise denoiser mon_audio.mp3
@@ -151,8 +151,8 @@ wsl --install
 
 # 2. Dans terminal Ubuntu (WSL)
 sudo apt update && sudo apt install -y scilab ffmpeg python3 python3-venv git
-git clone <votre-repo> calNum
-cd calNum
+git clone <votre-repo> denoiser
+cd denoiser
 ./denoise pipeline
 ```
 

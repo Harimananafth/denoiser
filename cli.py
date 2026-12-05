@@ -821,7 +821,7 @@ def guide():
     console.print("[bold]Option A : Clone + setup auto (recommandé)[/bold]")
     console.print("  [dim]# Le CLI crée l'env virtuel et installe les deps automatiquement[/dim]")
     console.print("  [green]git clone <repo>[/green]")
-    console.print("  [green]cd calNum[/green]")
+    console.print("  [green]cd denoiser[/green]")
     console.print("  [green]./denoise docteur[/green]        [dim]# Vérifie tout[/dim]")
     console.print("  [green]./denoise pipeline[/green]         [dim]# Lance tout[/dim]")
     console.print()
