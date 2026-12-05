@@ -47,19 +47,34 @@ disp('Found ' + string(size(denoised_files, 1)) + ' denoised files');
 // Expected format: {name}_denoised_{method}.wav
 // Corresponding noisy: {name}_snr{SNR}.wav
 // Clean ref: {name}_clean_ref.wav
+// Handles both English (fixed/adaptive/wiener) and French (fixe/adaptatif/wiener) method names
+// Handles double _denoised_ in filename (keeps last occurrence)
 // -----------------------------------------------------------------------------
 function [base_name, snr_db, method] = parse_denoised_filename(fname)
     // Remove extension
     [_, name, _] = fileparts(fname);
-    // Split by '_denoised_' - strsplit returns column vector in Scilab
-    parts = strsplit(name, '_denoised_');
-    if size(parts, 1) == 2 then
-        full_base = parts(1, 1);  // e.g., "test_chirp_snr5"
-        method = parts(2, 1);
+
+    // Find LAST occurrence of '_denoised_' by looping (strindex finds first)
+    idx = 0;
+    search_pos = 1;
+    while %t do
+        found = strindex(name(search_pos:$), '_denoised_');
+        if found == [] then break; end
+        idx = search_pos + found(1) - 1;
+        search_pos = idx + 10;  // move past '_denoised_'
+    end
+
+    if idx > 0 then
+        full_base = part(name, 1:idx-1);
+        method = part(name, idx+10:$);  // skip '_denoised_'
     else
         full_base = name;
         method = 'unknown';
     end
+
+    // Normalize method name (French -> English for consistency)
+    if method == 'fixe' then method = 'fixed'; end
+    if method == 'adaptatif' then method = 'adaptive'; end
 
     // Extract original clean name (before _snr{X}) and SNR
     snr_parts = strsplit(full_base, '_snr');

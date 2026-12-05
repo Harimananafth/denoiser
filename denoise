@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# denoise - Audio Denoising CLI wrapper
+# Usage: ./denoise <command> [options]
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CLI_SCRIPT="$ROOT_DIR/cli.py"
+
+# Check if we're in a virtual environment or need to use the project's venv
+if [[ -f "$ROOT_DIR/api/venv/bin/activate" ]]; then
+    source "$ROOT_DIR/api/venv/bin/activate"
+fi
+
+# Run the CLI
+exec python "$CLI_SCRIPT" "$@"

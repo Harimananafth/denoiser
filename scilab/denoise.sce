@@ -41,11 +41,11 @@ if isempty(noisy_files) then
     noisy_files = listfiles(noisy_dir + '*_snr*.WAV');
 end
 
-// Filter out _noise_ files
+// Filter out _noise_ and _denoised_ files (avoid reprocessing outputs)
 keep = [];
 for i = 1:size(noisy_files, 1)
     fname = noisy_files(i, 1);
-    if strindex(fname, '_noise_') == [] then
+    if strindex(fname, '_noise_') == [] && strindex(fname, '_denoised_') == [] then
         keep = [keep; i];
     end
 end
